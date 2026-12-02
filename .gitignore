@@ -1,0 +1,20 @@
+*.iml
+.gradle/
+.idea/
+local.properties
+.DS_Store
+build/
+app/build/
+/dist/*
+!/dist/.gitkeep
+
+# Configuración de agentes y herramientas: no es necesaria para la app
+.agents/
+.claude/
+skills-lock.json
+.freebuff/
+
+# Generados por Android/Gradle
+.kotlin/
+captures/
+.cxx/
