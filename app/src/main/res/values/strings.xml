@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Local Watermark</string>
+    <string name="hint_texto">Texto de la marca de agua</string>
+    <string name="hint_gestos">Arrastra con un dedo. Pellizca con dos dedos para escalar y girar.</string>
+    <string name="gris">Escala de grises</string>
+    <string name="color">Color</string>
+    <string name="opacidad">Opacidad</string>
+    <string name="opacidad_inicial">100%</string>
+    <string name="porcentaje">%1$d%%</string>
+    <string name="color_blanco">Blanco</string>
+    <string name="color_negro">Negro</string>
+    <string name="color_amarillo">Amarillo</string>
+    <string name="color_naranja">Naranja</string>
+    <string name="color_rojo">Rojo</string>
+    <string name="color_verde">Verde</string>
+    <string name="color_azul">Azul</string>
+    <string name="color_morado">Morado</string>
+    <string name="accion_elegir">Elegir archivo</string>
+    <string name="accion_guardar">Guardar</string>
+    <string name="accion_abrir">Abrir</string>
+    <string name="guardando">Guardando…</string>
+    <string name="empty_title">Aún no hay archivo</string>
+    <string name="empty_sub">Toca aquí para elegir una foto o un PDF</string>
+    <string name="preview_desc">Vista previa del archivo con la marca de agua. Arrastra el patrón con un dedo y usa dos dedos para escalarlo y girarlo.</string>
+    <string name="error_imagen">No se pudo abrir la imagen o el PDF</string>
+    <plurals name="pdf_paginas_marca">
+        <item quantity="one">PDF de %1$d página: la marca se aplicará a todas</item>
+        <item quantity="other">PDF de %1$d páginas: la marca se aplicará a todas</item>
+    </plurals>
+    <string name="error_guardar">No se pudo guardar la imagen</string>
+    <string name="error_guardar_pdf">No se pudo guardar el PDF</string>
+    <string name="pdf_demasiadas_paginas">Este PDF tiene demasiadas páginas para exportar (máximo %1$d)</string>
+    <string name="error_abrir">No hay ninguna app para abrir la imagen</string>
+    <string name="error_abrir_pdf">No hay ninguna app para abrir el PDF</string>
+    <string name="guardado_ok">Guardado en Pictures/MarcaAgua</string>
+    <string name="pdf_guardado_ok">PDF guardado en Descargas/MarcaAgua</string>
+</resources>
