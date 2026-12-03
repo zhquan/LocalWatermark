@@ -1,0 +1,46 @@
+name: localwatermark
+
+services:
+  # Ejecuta los tests, compila el APK release y deja la demo web + APK en ./dist
+  builder:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: localwatermark-builder:${APP_VERSION:-latest}
+    working_dir: /workspace
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        set -euo pipefail
+        echo "Ejecutando tests y compilando el APK release (la primera vez descarga dependencias de Gradle)..."
+        gradle :app:testDebugUnitTest :app:assembleRelease --no-daemon --console=plain
+        mkdir -p /dist
+        rm -f /dist/*.apk
+        cp app/build/outputs/apk/release/app-release.apk /dist/LocalWatermark.apk
+        rm -rf /dist/vendor
+        cp -r web/index.html web/demo.js web/vendor /dist/
+        echo ""
+        echo "Listo: demo en http://localhost:${WEB_PORT:-8088} y APK en ./dist/LocalWatermark.apk"
+    environment:
+      WEB_PORT: "${WEB_PORT:-8088}"
+      # Evita el 429 intermitente de Maven Central al descargar Robolectric.
+      JAVA_TOOL_OPTIONS: "-Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2"
+    volumes:
+      - ./dist:/dist
+      - gradle-cache:/home/gradle/.gradle
+
+  # Sirve la demo interactiva y el APK en http://localhost:8088
+  web:
+    image: nginx:1.30-alpine
+    depends_on:
+      builder:
+        condition: service_completed_successfully
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8088}:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  gradle-cache:

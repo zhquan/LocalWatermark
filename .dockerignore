@@ -1,0 +1,17 @@
+.gradle
+build
+app/build
+dist
+.git
+.agents
+.claude
+.freebuff
+.idea
+*.iml
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.p12
